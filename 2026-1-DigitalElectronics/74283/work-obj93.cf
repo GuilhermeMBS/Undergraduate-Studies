@@ -1,0 +1,7 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "74283\adder74283_test.vhdl" "61eb6c1f74b68f6fed1aad9ec1b94386885ead0f" "20260701001704.546":
+  entity adder74283_test at 1( 0) + 0 on 15;
+  architecture behv of adder74283_test at 8( 125) + 0 on 16;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "74283\74283.vhdl" "e592f61ffdf1058ee2556b014426274f63ee0097" "20260701001209.245":
+  entity cl74283 at 1( 0) + 0 on 13;
+  architecture sum4bit of cl74283 at 14( 298) + 0 on 14;

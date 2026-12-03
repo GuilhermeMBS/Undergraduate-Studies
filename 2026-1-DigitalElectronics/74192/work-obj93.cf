@@ -1,0 +1,7 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "74192\74192.vhdl" "a99092175c4c5d9d144203316ce6c4b55a529497" "20260701201020.425":
+  entity cl74192 at 1( 0) + 0 on 31;
+  architecture contador74192 of cl74192 at 17( 395) + 0 on 32;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "74192\contDec74192.vhdl" "539cb4d251982095fd7c3aa8470ac86537c14f71" "20260701201609.188":
+  entity contdec74192 at 1( 0) + 0 on 41;
+  architecture behv of contdec74192 at 7( 92) + 0 on 42;

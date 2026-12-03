@@ -1,0 +1,10 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7400\nand7400_test.vhdl" "469c2e3c9244052893dfa1e63c1eca5a370596f3" "20260701202332.527":
+  entity nand7400_test at 1( 0) + 0 on 19;
+  architecture behv of nand7400_test at 8( 121) + 0 on 20;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7400\7400.vhdl" "79d10782efd4e1fa7bbe8be6ed5002838dc01d42" "20260615190452.174":
+  entity cl_tmp at 1( 0) + 0 on 11;
+  architecture cl7400 of cl_tmp at 12( 224) + 0 on 12;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7400\7400_test.vhdl" "6c3e937dcfc271b054c1032086fdb31a65571df4" "20260615190457.503":
+  entity nand7400_tb at 1( 0) + 0 on 13;
+  architecture behv of nand7400_tb at 7( 90) + 0 on 14;

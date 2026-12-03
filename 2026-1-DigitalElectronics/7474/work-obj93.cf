@@ -1,0 +1,7 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7474\7474.vhdl" "cbe0d3f1cd2b1508eb8d04bd3642f66a1a97b063" "20260701003237.157":
+  entity cl7474 at 1( 0) + 0 on 11;
+  architecture ff7474 of cl7474 at 13( 258) + 0 on 12;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7474\FFD7474_test.vhdl" "25b5778e1cab98fa74ebedca74b7fdc223253af8" "20260701004644.876":
+  entity ffd7474_test at 1( 0) + 0 on 19;
+  architecture behv of ffd7474_test at 7( 92) + 0 on 20;

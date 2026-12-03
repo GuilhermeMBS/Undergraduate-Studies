@@ -1,0 +1,7 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7404\7404.vhdl" "3a0b497ad0b7b4310376df103152cde20c7dd19b" "20260615190601.900":
+  entity cl7404 at 1( 0) + 0 on 11;
+  architecture inversor of cl7404 at 11( 198) + 0 on 12;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7404\inv7404_test.vhdl" "785b468c29d2ca78efd41d97c3046c849ef5b9a5" "20260701202847.888":
+  entity inv7404_test at 1( 0) + 0 on 15;
+  architecture behv of inv7404_test at 8( 119) + 0 on 16;

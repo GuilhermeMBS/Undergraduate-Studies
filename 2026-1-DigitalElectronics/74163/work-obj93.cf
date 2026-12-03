@@ -1,0 +1,7 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "74163\74163.vhdl" "52d9680af55e3a7b33b720239cfe1b52c1265225" "20260701190549.816":
+  entity cl74163 at 1( 0) + 0 on 11;
+  architecture contador74163 of cl74163 at 17( 394) + 0 on 12;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "74163\cont74163_test.vhdl" "a8f045ababf8b28aa6fb8e69e2f7e37e7aeef0e9" "20260701191000.386":
+  entity cont74163_test at 1( 0) + 0 on 19;
+  architecture behv of cont74163_test at 8( 123) + 0 on 20;

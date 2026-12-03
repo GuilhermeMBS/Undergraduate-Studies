@@ -1,0 +1,7 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7420\nand7420_test.vhdl" "af54598962deba3b4fc382b67cd4861bc431b834" "20260701204304.170":
+  entity nand7420_test at 1( 0) + 0 on 17;
+  architecture behv of nand7420_test at 8( 121) + 0 on 18;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7420\7420.vhdl" "47fc0f144f86e08ba4a89c80602003603973afe6" "20260617201634.854":
+  entity cl7420 at 1( 0) + 0 on 11;
+  architecture nand7420 of cl7420 at 11( 198) + 0 on 12;

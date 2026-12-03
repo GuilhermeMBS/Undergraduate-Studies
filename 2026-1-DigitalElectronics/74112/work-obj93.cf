@@ -1,0 +1,7 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "74112\JK74112_test.vhdl" "2946e7768262bdc3330dc73d9efc0185c866d4ba" "20260701012734.261":
+  entity jk74112_test at 1( 0) + 0 on 17;
+  architecture behv of jk74112_test at 7( 92) + 0 on 18;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "74112\74112.vhdl" "14a79615d4cde6fde51675b5a9f0e742102122ee" "20260701011728.700":
+  entity cl74112 at 1( 0) + 0 on 11;
+  architecture jk74112 of cl74112 at 15( 385) + 0 on 12;

@@ -1,0 +1,7 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7476\JK7476_test.vhdl" "1ad4fc752b6df1ed90d8798654128590e7d82e0a" "20260701221220.402":
+  entity jk7476_test at 1( 0) + 0 on 19;
+  architecture behv of jk7476_test at 7( 90) + 0 on 20;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7476\7476.vhdl" "0ffda59245bff6820326bd3881fffa799b0da47b" "20260701221216.753":
+  entity cl7476 at 1( 0) + 0 on 17;
+  architecture ff7476 of cl7476 at 15( 383) + 0 on 18;

@@ -1,0 +1,538 @@
+Guilherme Machado de Bragança Soares - 2410804
+João Pedro Capechi Telhado - 2410535
+
+1) Abra duas seções de terminais:
+    - Na primeira, execute um programa que fica em loop lendo de uma FIFO para depois escrever na saída padrão (tela)
+    - Na segunda, execute um programa que fica lendo da entrada padrão (teclado) e depois escreve na mesma FIFO
+------------------------------------------------------------------------
+ARQUIVO dados.h
+
+#pragma once
+
+#define FIFOMODE (S_IRUSR | S_IWUSR)
+
+#define FIFO "minhaFifo"
+#define TAM_FRASE 100
+
+
+ARQUIVO fifoReader.c
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+#include <sys/stat.h>
+#include <fcntl.h>
+
+#include <signal.h> // Para tratar o CTRL-C
+
+#include "dados.h"
+
+#define OPENMODE (O_RDONLY | O_NONBLOCK)
+
+int fifo_pt;
+
+void encerrar(int sinal)
+{
+    switch (sinal)
+    {
+        case SIGINT:
+            puts("\nFechando a FIFO...");
+            close(fifo_pt);
+            exit(0);
+
+        default:
+            puts("Signal não reconhecido");
+            break;
+    }
+}
+
+int main()
+{
+    if (signal(SIGINT, encerrar) == SIG_ERR) {
+        perror("Erro ao registrar SIGINT");
+        exit(-3);
+    }
+
+    
+    if (access(FIFO, F_OK) == -1)
+    {
+        puts("Criando a FIFO...");
+        if (mkfifo(FIFO, FIFOMODE) != 0)
+        {
+            puts("Erro ao criar a FIFO");
+            return -1;
+        }
+    }
+    
+    puts("Abrindo a FIFO...");
+    if ((fifo_pt = open(FIFO, OPENMODE)) < 0)
+    {
+        puts("Erro ao abrir a FIFO");
+        return -2;
+    }
+
+    char chLeitura;
+
+    while (1)
+    {
+        while (read(fifo_pt, &chLeitura, sizeof(chLeitura)) > 0)
+        {
+            putchar(chLeitura);
+        }
+    }
+
+    return 0;
+}
+
+
+ARQUIVO fifoWriter.c
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+#include <sys/stat.h>
+#include <fcntl.h>
+
+#include <signal.h> // Para tratar o CTRL-C
+
+#include "dados.h"
+
+#define OPENMODE (O_WRONLY | O_NONBLOCK)
+
+int fifo_pt;
+
+void encerrar(int sinal)
+{
+    switch (sinal)
+    {
+        case SIGINT:
+            puts("\nFechando a FIFO...");
+            close(fifo_pt);
+            exit(0);
+
+        default:
+            puts("Signal não reconhecido");
+            break;
+    }
+}
+
+int main()
+{
+    if (signal(SIGINT, encerrar) == SIG_ERR) {
+        perror("Erro ao registrar SIGINT");
+        exit(-3);
+    }
+
+    if (access(FIFO, F_OK) == -1)
+    {
+        puts("Criando a FIFO...");
+        if (mkfifo(FIFO, FIFOMODE) != 0)
+        {
+            puts("Erro ao criar a FIFO");
+            return -1;
+        }
+    }
+    
+    
+    puts("Abrindo a FIFO...");
+    if ((fifo_pt = open(FIFO, OPENMODE)) < 0)
+    {
+        puts("Erro ao abrir a FIFO");
+        return -2;
+    }
+    
+    char frase[TAM_FRASE];
+    printf("Digite a frase (de até %d char) que será transmitida: ", TAM_FRASE - 1);
+    while (1)
+    {
+        fgets(frase, sizeof(frase), stdin);
+        write(fifo_pt, frase, strlen(frase));
+        printf("Digite a frase (de até %d char) que será transmitida: ", TAM_FRASE - 1);
+    }
+
+    return 0;
+}
+------------------------------------------------------------------------
+COMPILAÇÃO E EXECUÇÃO
+
+Terminal 1:
+$ gcc -Wall -o reader fifoReader.c && ./reader
+
+Terminal 2:
+$ gcc -Wall -o writer fifoWriter.c && ./writer
+------------------------------------------------------------------------
+RESULTADO
+
+Terminal 1:
+Abrindo a FIFO...
+copom qap
+
+Terminal 2:
+Abrindo a FIFO...
+Digite a frase (de até 99 char) que será transmitida: copom qap
+Digite a frase (de até 99 char) que será transmitida:
+------------------------------------------------------------------------
+CONCLUSÃO
+
+O código conecta dois programas independentes rodando em terminais diferentes através de uma FIFO.
+O escritor pega o texto digitado no teclado e joga na FIFO, enquanto o leitor fica lendo o arquivo em loop e imprimindo as mensagens na tela.
+O uso de O_NONBLOCK faz com que o leitor não fique travado esperando dados e exige que ele seja iniciado antes do escritor para que a abertura não falhe.
+O tratamento de SIGINT (Ctrl+C) serve para fechar o descritor da FIFO antes de encerrar o programa.
+------------------------------------------------------------------------
+
+
+2) Escreva um programa que primeiro cria uma FIFO e em seguida cria dois processos filho que escrevem uma string na FIFO.
+O pai dá um waitpid em seguida lê as strings desse FIFO e exibe na tela
+------------------------------------------------------------------------
+ARQUIVO dados.h
+
+#pragma once
+
+#include <fcntl.h>
+
+#define FIFOMODE (S_IRUSR | S_IWUSR)
+#define FIFO "minhaFifo"
+
+#define QTD_FILHOS 2
+
+
+ARQUIVO filhos.c
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+#include <sys/stat.h>
+#include <fcntl.h>
+
+#include "dados.h"
+
+#define OPENMODE (O_WRONLY | O_NONBLOCK)
+
+int main(int argc, char* argv[])
+{
+    if (argc != 2)
+    {
+        perror("It must have a string. Like: ./filhos olaBomDia");
+        exit(-3);
+    }
+
+    if (access(FIFO, F_OK) == -1)
+    {
+        puts("Criando a FIFO...");
+        if (mkfifo(FIFO, FIFOMODE) != 0)
+        {
+            perror("Erro ao criar a FIFO");
+            return -1;
+        }
+    }
+    
+    int fifo_pt;
+    puts("[FILHO] Abrindo a FIFO para escrita...");
+    if ((fifo_pt = open(FIFO, OPENMODE)) < 0)
+    {
+        perror("Erro ao abrir a FIFO");
+        return -2;
+    }
+    
+    write(fifo_pt, argv[1], strlen(argv[1]));
+
+    close(fifo_pt);
+
+    return 0;
+}
+
+
+ARQUIVO pai.c
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+#include <sys/stat.h>
+#include <sys/wait.h>
+#include <fcntl.h>
+
+#include "dados.h"
+
+#define OPENMODE (O_RDONLY | O_NONBLOCK)
+
+int main()
+{    
+    if (access(FIFO, F_OK) == -1)
+    {
+        puts("Criando a FIFO...");
+        if (mkfifo(FIFO, FIFOMODE) != 0)
+        {
+            perror("Erro ao criar a FIFO");
+            return -1;
+        }
+    }
+    
+    int fifo_pt;
+    puts("[PAI] Abrindo a FIFO para leitura...");
+    if ((fifo_pt = open(FIFO, OPENMODE)) < 0)
+    {
+        perror("Erro ao abrir a FIFO");
+        return -2;
+    }
+    
+    pid_t pids[QTD_FILHOS];
+    for (int i = 0; i < QTD_FILHOS; i++)
+    {
+        if ((pids[i] = fork()) < 0)
+        {
+            perror("Erro ao criar um processo filho");
+            exit(-3);
+        }
+        if (pids[i] == 0)
+        {
+            const char* args[3] = {"./filhos", "bom\n", NULL};
+            execv("./filhos", (char*const*)args);
+            perror("Erro ao executar o arquivo");
+            exit(-4);
+        }
+    }
+
+    for (int i = 0; i < QTD_FILHOS; i++) waitpid(pids[i], NULL, 0);
+
+    char chLeitura;
+    printf("Frases recebidas via FIFO:\n");
+    while (read(fifo_pt, &chLeitura, sizeof(chLeitura)) > 0)
+    {
+        putchar(chLeitura);
+    }
+
+    close(fifo_pt);
+    return 0;
+}
+------------------------------------------------------------------------
+COMPILAÇÃO E EXECUÇÃO
+
+$ gcc -Wall -o filhos filhos.c && gcc -Wall -o pai pai.c && ./pai
+------------------------------------------------------------------------
+RESULTADO
+
+Criando a FIFO...
+[PAI] Abrindo a FIFO para leitura...
+[FILHO] Abrindo a FIFO para escrita...
+[FILHO] Abrindo a FIFO para escrita...
+Frases recebidas via FIFO:
+bom
+bom
+------------------------------------------------------------------------
+CONCLUSÃO
+
+O código faz com que dois processos escrevam na mesma FIFO ao mesmo tempo.
+O processo pai cria a FIFO e lança dois filhos usando fork() e execv().
+Cada filho escreve uma string na FIFO e encerra.
+Usando waitpid(), o pai espera os dois filhos terminarem antes de começar a ler, comprovando que as mensagens enviadas ficam armazenadas no buffer da FIFO e podem ser lidas depois pelo pai de uma vez só.
+------------------------------------------------------------------------
+
+
+3) Escreva um servidor e um cliente usando duasFIFOs: 
+uma para enviar strings para o servidor, e outra para transmitir as respostas de volta para os clientes. 
+O servidor deverá rodar em background e transformar cada palavra recebida de minusculas para maiúsculas.
+Obs: execute os seus clientes em terminais diferentes.
+------------------------------------------------------------------------
+ARQUIVO dados.h
+
+#pragma once
+
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+
+#define FIFOMODE (S_IRUSR | S_IWUSR)
+
+#define OPENMODE_R (O_RDONLY)
+#define OPENMODE_W (O_WRONLY)
+
+#define TAM_FRASE 100
+#define FIFO_Server2Client "FIFOW"
+#define FIFO_Client2Server "FIFOR"
+
+/**
+ * @brief isWrite 1 -> Modo de escrita; 0 -> Modo de leitura
+ */
+int abreFifo(const char* nameFifo, char isWrite)
+{
+    int tmp;
+    const char* tipo = (isWrite == 1) ? "escrita" : "leitura";
+    if (access(nameFifo, F_OK) == -1)
+    {
+        printf("Criando a FIFO para %s...\n", tipo);
+        if (mkfifo(nameFifo, FIFOMODE) != 0)
+        {
+            puts("Erro ao criar a FIFO");
+            return -1;
+        }
+    }
+    
+    printf("Abrindo a FIFO para %s...\n", tipo);
+    int mode = (isWrite == 1) ? OPENMODE_W : OPENMODE_R;
+    if ((tmp = open(nameFifo, mode)) < 0)
+    {
+        puts("Erro ao abrir a FIFO");
+        return -2;
+    }
+
+    return tmp;
+}
+
+
+ARQUIVO clients.c
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+#include <signal.h> // Para tratar o CTRL-C
+
+#include <string.h> // Para strlen
+#include <ctype.h> // Para o toupper()
+
+#include "dados.h"
+
+int fifoW_pt, fifoR_pt;
+
+void encerrar(int sinal)
+{
+    switch (sinal)
+    {
+        case SIGINT:
+            puts("\nFechando as FIFOs...");
+            close(fifoW_pt);
+            close(fifoR_pt);
+            exit(0);
+
+        default:
+            puts("Signal não reconhecido");
+            break;
+    }
+}
+
+int main()
+{
+    if (signal(SIGINT, encerrar) == SIG_ERR) {
+        perror("Erro ao registrar SIGINT");
+        exit(-3);
+    }
+
+    fifoR_pt = abreFifo(FIFO_Server2Client, 0);
+    if (fifoR_pt < 0) return fifoR_pt;
+
+    fifoW_pt = abreFifo(FIFO_Client2Server, 1);
+    if (fifoW_pt < 0) return fifoW_pt;
+
+    char fraseEscrita[TAM_FRASE];
+    while (1)
+    {
+        printf("Digite a frase (de até %d char) que será processada: ", TAM_FRASE - 1);
+        fgets(fraseEscrita, sizeof(fraseEscrita), stdin);
+        write(fifoW_pt, fraseEscrita, strlen(fraseEscrita));
+
+        read(fifoR_pt, fraseEscrita, sizeof(fraseEscrita));
+        printf("Frase processada: %s", fraseEscrita);
+    }
+
+    return 0;
+}
+
+
+ARQUIVO server.c
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+#include <signal.h> // Para tratar o CTRL-C
+
+#include <string.h> // Para strlen
+#include <ctype.h> // Para o toupper()
+
+#include "dados.h"
+
+int fifoW_pt, fifoR_pt;
+
+void encerrar(int sinal)
+{
+    switch (sinal)
+    {
+        case SIGINT:
+            puts("\nFechando as FIFOs...");
+            close(fifoW_pt);
+            close(fifoR_pt);
+            exit(0);
+
+        default:
+            puts("Signal não reconhecido");
+            break;
+    }
+}
+
+int main()
+{
+    if (signal(SIGINT, encerrar) == SIG_ERR) {
+        perror("Erro ao registrar SIGINT");
+        exit(-3);
+    }
+
+    fifoW_pt = abreFifo(FIFO_Server2Client, 1);
+    if (fifoW_pt < 0) return fifoW_pt;
+
+    fifoR_pt = abreFifo(FIFO_Client2Server, 0);
+    if (fifoR_pt < 0) return fifoR_pt;
+
+    char fraseLeitura[TAM_FRASE];
+    while (1)
+    {
+        if (read(fifoR_pt, fraseLeitura, sizeof(fraseLeitura)) > 0)
+        {
+            for (int i = 0; i < strlen(fraseLeitura); i++)
+            {
+                fraseLeitura[i] = toupper(fraseLeitura[i]);
+            }
+            write(fifoW_pt, fraseLeitura, strlen(fraseLeitura));
+        }
+    }
+
+    return 0;
+}
+------------------------------------------------------------------------
+COMPILAÇÃO E EXECUÇÃO
+
+Terminal 1:
+$ gcc -Wall -o server server.c && ./server
+
+Terminal 2:
+$ gcc -Wall -o client clients.c && ./client
+------------------------------------------------------------------------
+RESULTADO
+
+Terminal 1:
+Criando a FIFO para escrita...
+Abrindo a FIFO para escrita...
+Criando a FIFO para leitura...
+Abrindo a FIFO para leitura...
+
+Terminal 2:
+Abrindo a FIFO para leitura...
+Abrindo a FIFO para escrita...
+Digite a frase (de até 99 char) que será processada: copom qap
+Frase processada: COPOM QAP
+Digite a frase (de até 99 char) que será processada: na escuta?
+Frase processada: NA ESCUTA?
+Digite a frase (de até 99 char) que será processada: ^C
+Fechando as FIFOs...
+------------------------------------------------------------------------
+CONCLUSÃO
+
+Como uma FIFO só trafega dados em um único sentido, usamos duas FIFOs para fazer a comunicação de ida e volta entre cliente e servidor.
+O cliente lê uma frase do teclado e manda para o servidor por uma FIFO; o servidor recebe, converte as letras para maiúsculas com toupper() e devolve a frase pela segunda FIFO para o cliente exibir na tela.
+A ordem de abertura dos arquivos foi invertida entre eles para garantir que nenhum dos processos ficasse travado esperando a conexão do outro.

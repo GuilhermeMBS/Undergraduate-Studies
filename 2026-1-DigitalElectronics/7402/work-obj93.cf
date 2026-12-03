@@ -1,0 +1,10 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7402\7402_test.vhdl" "fe97c47e874220f28f5b147f8b337d9208b5fab6" "20260615190007.225":
+  entity nor7402_tb at 1( 0) + 0 on 13;
+  architecture behv of nor7402_tb at 7( 88) + 0 on 14;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7402\7402.vhdl" "27eaab3475c1ec22092d18c427532d53a9b1ff35" "20260615190003.822":
+  entity cl_tmp at 1( 0) + 0 on 11;
+  architecture cl7402 of cl_tmp at 12( 224) + 0 on 12;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7402\nor7402_test.vhdl" "003007d105641ec1692686ccc38f50f096771064" "20260701202524.483":
+  entity nor7402_test at 1( 0) + 0 on 17;
+  architecture behv of nor7402_test at 8( 119) + 0 on 18;

@@ -1,0 +1,7 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "74138\74138.vhdl" "fa28518a0694199b34fc60204e56eba99bfbdf50" "20260623112916.522":
+  entity cl74138 at 1( 0) + 0 on 31;
+  architecture decod of cl74138 at 12( 237) + 0 on 32;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "74138\decod74138_test.vhdl" "020a86e0f5f924f4f6ebbffe6dcfb76e2ecb4ab1" "20260623112920.260":
+  entity decod74138_test at 1( 0) + 0 on 33;
+  architecture behv of decod74138_test at 8( 125) + 0 on 34;

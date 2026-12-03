@@ -1,0 +1,7 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7442\decod7442_test.vhdl" "7057919f0c3b4867604a0ce372b971b73d20dd34" "20260623020805.470":
+  entity decod7442_test at 1( 0) + 0 on 13;
+  architecture behv of decod7442_test at 8( 123) + 0 on 14;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7442\7442.vhdl" "c522c98bd327ca59c469b7ecb319342e261c32d7" "20260623020615.723":
+  entity cl7442 at 1( 0) + 0 on 11;
+  architecture decod of cl7442 at 12( 210) + 0 on 12;

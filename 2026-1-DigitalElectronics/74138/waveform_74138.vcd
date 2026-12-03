@@ -1,0 +1,137 @@
+$date
+  Tue Jun 23 08:29:24 2026
+$end
+$version
+  GHDL v0
+$end
+$timescale
+  1 fs
+$end
+$scope module standard $end
+$upscope $end
+$scope module std_logic_1164 $end
+$upscope $end
+$scope module numeric_std $end
+$upscope $end
+$scope module decod74138_test $end
+$var reg 3 ! x[2:0] $end
+$var reg 8 " y[7:0] $end
+$var reg 1 # g1 $end
+$var reg 1 $ g2a $end
+$var reg 1 % g2b $end
+$scope module uut $end
+$var reg 3 & inputs[2:0] $end
+$var reg 8 ' outs[7:0] $end
+$var reg 1 ( g1 $end
+$var reg 1 ) g2a $end
+$var reg 1 * g2b $end
+$var reg 1 + isvalid $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+b000 !
+b11111111 "
+0#
+0$
+0%
+b000 &
+b11111111 '
+0(
+0)
+0*
+0+
+#100000000
+b001 !
+b001 &
+#200000000
+b010 !
+b010 &
+#300000000
+b011 !
+b011 &
+#400000000
+b100 !
+b100 &
+#500000000
+b101 !
+b101 &
+#600000000
+b110 !
+b110 &
+#700000000
+b111 !
+b111 &
+#800000000
+b000 !
+b11111110 "
+1#
+b000 &
+b11111110 '
+1(
+1+
+#900000000
+b001 !
+b11111101 "
+b001 &
+b11111101 '
+#1000000000
+b010 !
+b11111011 "
+b010 &
+b11111011 '
+#1100000000
+b011 !
+b11110111 "
+b011 &
+b11110111 '
+#1200000000
+b100 !
+b11101111 "
+b100 &
+b11101111 '
+#1300000000
+b101 !
+b11011111 "
+b101 &
+b11011111 '
+#1400000000
+b110 !
+b10111111 "
+b110 &
+b10111111 '
+#1500000000
+b111 !
+b01111111 "
+b111 &
+b01111111 '
+#1600000000
+b000 !
+b11111111 "
+1$
+b000 &
+b11111111 '
+1)
+0+
+#1700000000
+b001 !
+b001 &
+#1800000000
+b010 !
+b010 &
+#1900000000
+b011 !
+b011 &
+#2000000000
+b100 !
+b100 &
+#2100000000
+b101 !
+b101 &
+#2200000000
+b110 !
+b110 &
+#2300000000
+b111 !
+b111 &
+#2400000000

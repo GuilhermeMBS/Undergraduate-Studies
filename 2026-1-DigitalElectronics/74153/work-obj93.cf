@@ -1,0 +1,7 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "74153\74153.vhdl" "683a2154ceb6e3a82f8fa71f0549b822479b788a" "20260630231213.108":
+  entity cl74153 at 1( 0) + 0 on 35;
+  architecture mux4x2 of cl74153 at 15( 332) + 0 on 36;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "74153\mux74153_test.vhdl" "fb241f76ef35bca75e330694cf8f48a18b6310e0" "20260630231215.715":
+  entity mux74153_test at 1( 0) + 0 on 37;
+  architecture behv of mux74153_test at 8( 121) + 0 on 38;

@@ -1,0 +1,7 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "74161\74161.vhdl" "bd06d5e9a53022688a393e58aceeb062114ad115" "20260701185516.193":
+  entity cl74161 at 1( 0) + 0 on 11;
+  architecture contador74161 of cl74161 at 17( 394) + 0 on 12;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "74161\cont74161_test.vhdl" "494b6a83568a1200ac7ebf0dbf50f7e5ec3cc9c5" "20260701185941.148":
+  entity cont74161_test at 1( 0) + 0 on 19;
+  architecture behv of cont74161_test at 8( 123) + 0 on 20;

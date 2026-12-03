@@ -1,0 +1,154 @@
+$date
+  Wed Jul 01 17:16:11 2026
+$end
+$version
+  GHDL v0
+$end
+$timescale
+  1 fs
+$end
+$scope module standard $end
+$upscope $end
+$scope module std_logic_1164 $end
+$upscope $end
+$scope module numeric_std $end
+$upscope $end
+$scope module contdec74192 $end
+$var reg 1 ! clk_up $end
+$var reg 1 " clk_down $end
+$var reg 1 # load $end
+$var reg 1 $ clr $end
+$var reg 4 % inputs[3:0] $end
+$var reg 4 & outs[3:0] $end
+$var reg 1 ' up_out $end
+$var reg 1 ( down_out $end
+$var reg 1 ) has_finished $end
+$var reg 1 * up $end
+$var reg 1 + down $end
+$scope module uut $end
+$var reg 1 , clk_up $end
+$var reg 1 - clk_down $end
+$var reg 1 . load $end
+$var reg 1 / clr $end
+$var reg 4 0 inputs[3:0] $end
+$var reg 4 1 outs[3:0] $end
+$var reg 1 2 up_out $end
+$var reg 1 3 down_out $end
+$var reg 4 4 out_tmp[3:0] $end
+$var reg 1 5 co $end
+$var reg 1 6 do $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+1!
+1"
+1#
+0$
+b0000 %
+b0001 &
+1'
+1(
+0)
+0*
+0+
+1,
+1-
+1.
+0/
+b0000 0
+b0001 1
+12
+13
+b0001 4
+15
+16
+#20000000
+0#
+b0110 %
+b0110 &
+0.
+b0110 0
+b0110 1
+b0110 4
+#30000000
+1#
+1*
+1.
+#40000000
+0!
+0,
+#60000000
+1!
+b0111 &
+1,
+b0111 1
+b0111 4
+#80000000
+0!
+0,
+#100000000
+1!
+b1000 &
+1,
+b1000 1
+b1000 4
+#120000000
+0!
+0,
+#140000000
+1!
+b1001 &
+1,
+b1001 1
+b1001 4
+#160000000
+0!
+0'
+0*
+1+
+0,
+02
+05
+#180000000
+1!
+b0000 &
+1'
+1,
+b0000 1
+12
+b0000 4
+15
+#200000000
+0"
+0(
+0-
+03
+06
+#220000000
+1"
+b1001 &
+1(
+1-
+b1001 1
+13
+b1001 4
+16
+#240000000
+0"
+0-
+#260000000
+1"
+1$
+b0000 &
+0+
+1-
+1/
+b0000 1
+b0000 4
+#270000000
+0$
+0/
+#280000000
+1)
+#320000000

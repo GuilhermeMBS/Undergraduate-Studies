@@ -1,0 +1,7 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7432\7432.vhdl" "1f4aac1440b028a151d08a96ac91d91bcb6876af" "20260622145459.879":
+  entity cl7432 at 1( 0) + 0 on 15;
+  architecture or7432 of cl7432 at 11( 198) + 0 on 16;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7432\or7432_test.vhdl" "5a20472769b29c72414b36f7ed5652d5528d6152" "20260701204836.717":
+  entity or7432_test at 1( 0) + 0 on 19;
+  architecture behv of or7432_test at 8( 117) + 0 on 20;

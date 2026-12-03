@@ -1,0 +1,7 @@
+v 4
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7486\xor7486_test.vhdl" "d27eea09c6a1b435c8d2a171fc90d46124f881e1" "20260701221637.466":
+  entity xor7486_test at 1( 0) + 0 on 19;
+  architecture behv of xor7486_test at 8( 119) + 0 on 20;
+file "C:\Users\joaop\OneDrive\Documents\PUC\Eletrônica Digital\VHDL_ENG4419\" "7486\7486.vhdl" "2d0b4faccf17befc6da3ebb2eb9715b7d628a636" "20260622150319.073":
+  entity cl7486 at 1( 0) + 0 on 13;
+  architecture xor7486 of cl7486 at 11( 198) + 0 on 14;

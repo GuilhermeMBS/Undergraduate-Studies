@@ -1,0 +1,57 @@
+$date
+  Sun Jun 14 16:40:56 2026
+$end
+$version
+  GHDL v0
+$end
+$timescale
+  1 fs
+$end
+$scope module standard $end
+$upscope $end
+$scope module std_logic_1164 $end
+$upscope $end
+$scope module inv7404 $end
+$var reg 6 ! x[5:0] $end
+$var reg 6 " y[5:0] $end
+$scope module uut $end
+$var reg 6 # inputs[5:0] $end
+$var reg 6 $ outs[5:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+b000000 !
+b111111 "
+b000000 #
+b111111 $
+#100000000
+b000001 !
+b111110 "
+b000001 #
+b111110 $
+#200000000
+b000010 !
+b111101 "
+b000010 #
+b111101 $
+#300000000
+b000100 !
+b111011 "
+b000100 #
+b111011 $
+#400000000
+b001000 !
+b110111 "
+b001000 #
+b110111 $
+#500000000
+b010000 !
+b101111 "
+b010000 #
+b101111 $
+#600000000
+b100000 !
+b011111 "
+b100000 #
+b011111 $
